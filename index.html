@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Eternal Heartbeat ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@700&family=Lora:italic@400&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #2c001e 0%, #000000 100%);
+            overflow: hidden; font-family: 'Lora', serif; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* The Core Heart */
+        .heart-container {
+            position: relative; cursor: pointer;
+            animation: pulse 1.2s infinite ease-in-out;
+            z-index: 5;
+        }
+
+        #heart-icon {
+            font-size: 100px; color: #ff0055;
+            text-shadow: 0 0 50px #ff0055, 0 0 100px #ff0055;
+            transition: 0.3s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating Text */
+        #dynamic-text {
+            position: absolute; bottom: 15%; width: 90%;
+            text-align: center; font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem; color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            opacity: 0; transition: 1s ease-in-out;
+        }
+
+        /* Particle Overlay */
+        #canvas { position: absolute; inset: 0; pointer-events: none; }
+
+        .top-label {
+            position: absolute; top: 10%; font-family: 'Cinzel', serif;
+            letter-spacing: 5px; color: rgba(255, 215, 0, 0.6);
+            font-size: 0.7rem; text-transform: uppercase;
+        }
+
+        #instruction {
+            position: absolute; bottom: 5%; font-size: 0.7rem;
+            opacity: 0.4; letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div class="top-label">The Infinite Connection</div>
+    
+    <div class="heart-container" onclick="revealMagic()">
+        <div id="heart-icon">❤️</div>
+    </div>
+
+    <div id="dynamic-text">Ise touch karke dekhiye, **Meri Biwi Jii**...</div>
+    <div id="instruction">HOLD THE HEART TO FEEL THE BEAT</div>
+
+<script>
+    const names = [
+        "Meri Jaan ❤️", "Mera Baccha 🧸", "Meri Nanhi Radha 🌸", 
+        "Meri Princess 👑", "Meri Baby 🐣", "Meri Parvati Jii ✨", 
+        "Meri Gudiya 🎀", "My Love 😍", "My Sweet Heart 🍭",
+        "Sabse Precious ✨", "Sabse Pretty 💖", "Sirf Meri Biwi Jii 💍"
+    ];
+    let currentName = 0;
+    const textElement = document.getElementById('dynamic-text');
+
+    function revealMagic() {
+        // Vibrate phone (Heartbeat feel)
+        if (navigator.vibrate) {
+            navigator.vibrate([100, 50, 100]);
+        }
+
+        // Change Text
+        textElement.style.opacity = 0;
+        setTimeout(() => {
+            textElement.innerText = names[currentName];
+            textElement.style.opacity = 1;
+            currentName = (currentName + 1) % names.length;
+        }, 500);
+
+        // Burst Effect
+        createBurst();
+    }
+
+    // Background Particles
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, stars = [];
+
+    function initCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        stars = Array(100).fill().map(() => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 1.5,
+            opacity: Math.random(),
+            speed: Math.random() * 0.02
+        }));
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach(s => {
+            ctx.fillStyle = `rgba(255, 215, 0, ${s.opacity})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+            s.opacity += s.speed;
+            if (s.opacity > 1 || s.opacity < 0) s.speed = -s.speed;
+        });
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animate();
+
+    function createBurst() {
+        // Particles move out from center
+        for(let i=0; i<10; i++) {
+            // Additional burst logic can be added here
+        }
+    }
+</script>
+</body>
+</html>
